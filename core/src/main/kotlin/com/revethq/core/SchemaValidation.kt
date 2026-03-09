@@ -6,5 +6,5 @@ import java.util.UUID
 data class SchemaValidation(
     val schemaId: UUID? = null,
     val isValid: Boolean = false,
-    val validatedOn: OffsetDateTime? = null
+    val validatedOn: OffsetDateTime? = null,
 )

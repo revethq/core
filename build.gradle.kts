@@ -1,78 +1,97 @@
 plugins {
-    kotlin("jvm") version "2.0.21"
-    `java-library`
+    alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.ktlint) apply false
+    alias(libs.plugins.quarkus) apply false
+    alias(libs.plugins.kotlin.allopen) apply false
+    alias(libs.plugins.kotlin.noarg) apply false
+    base
     `maven-publish`
-    id("org.jreleaser") version "1.22.0"
+    alias(libs.plugins.jreleaser)
 }
 
-group = "com.revethq"
-version = "0.1.0"
+allprojects {
+    group = "com.revethq"
+    version = "0.2.1"
 
-repositories {
-    mavenCentral()
+    repositories {
+        mavenCentral()
+    }
 }
 
-dependencies {
-    testImplementation(kotlin("test"))
-}
+subprojects {
+    apply(plugin = "org.jetbrains.kotlin.jvm")
+    apply(plugin = "java-library")
+    apply(plugin = "maven-publish")
+    apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
-kotlin {
-    jvmToolchain(21)
-}
+    configure<JavaPluginExtension> {
+        toolchain {
+            languageVersion.set(JavaLanguageVersion.of(25))
+        }
+        withJavadocJar()
+        withSourcesJar()
+    }
 
-java {
-    withJavadocJar()
-    withSourcesJar()
-}
+    tasks.withType<GenerateModuleMetadata> {
+        suppressedValidationErrors.add("enforced-platform")
+    }
 
-tasks.test {
-    useJUnitPlatform()
-}
+    configure<PublishingExtension> {
+        publications {
+            create<MavenPublication>("maven") {
+                artifactId = "revet-core-${project.name}"
+                from(components["java"])
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            groupId = "com.revethq"
-            artifactId = "revet-core"
-            from(components["java"])
-
-            pom {
-                name.set("Revet Core")
-                description.set("Core data models for Revet applications")
-                url.set("https://github.com/revethq/core")
-                inceptionYear.set("2025")
-
-                licenses {
-                    license {
-                        name.set("The Apache License, Version 2.0")
-                        url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
-                    }
-                }
-
-                developers {
-                    developer {
-                        id.set("your-id")
-                        name.set("Your Name")
-                    }
-                }
-
-                scm {
+                pom {
+                    name.set("Revet Core - ${project.name}")
+                    description.set("Revet Core ${project.name} module")
                     url.set("https://github.com/revethq/core")
-                    connection.set("scm:git:git://github.com/revethq/core.git")
-                    developerConnection.set("scm:git:ssh://git@github.com/revethq/core.git")
+                    inceptionYear.set("2025")
+
+                    licenses {
+                        license {
+                            name.set("The Apache License, Version 2.0")
+                            url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                        }
+                    }
+
+                    developers {
+                        developer {
+                            id.set("your-id")
+                            name.set("Your Name")
+                        }
+                    }
+
+                    scm {
+                        url.set("https://github.com/revethq/core")
+                        connection.set("scm:git:git://github.com/revethq/core.git")
+                        developerConnection.set("scm:git:ssh://git@github.com/revethq/core.git")
+                    }
                 }
             }
         }
-    }
 
-    repositories {
-        maven {
-            url = uri(layout.buildDirectory.dir("staging-deploy"))
+        repositories {
+            maven {
+                url = uri(layout.buildDirectory.dir("staging-deploy"))
+            }
         }
     }
 }
 
 jreleaser {
+    project {
+        links {
+            homepage.set("https://github.com/revethq/core")
+        }
+    }
+
+    release {
+        github {
+            overwrite.set(true)
+        }
+    }
+
     signing {
         active.set(org.jreleaser.model.Active.ALWAYS)
         armored.set(true)
@@ -84,7 +103,9 @@ jreleaser {
                 create("sonatype") {
                     active.set(org.jreleaser.model.Active.ALWAYS)
                     url.set("https://central.sonatype.com/api/v1/publisher")
-                    stagingRepository("build/staging-deploy")
+                    stagingRepository("core/build/staging-deploy")
+                    stagingRepository("persistence-runtime/build/staging-deploy")
+                    stagingRepository("web/build/staging-deploy")
                 }
             }
         }
