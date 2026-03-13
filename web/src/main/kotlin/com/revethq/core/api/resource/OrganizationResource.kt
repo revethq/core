@@ -4,7 +4,10 @@ import com.revethq.core.api.mapper.OrganizationDTOMapper
 import com.revethq.core.dto.CreateOrganizationRequest
 import com.revethq.core.dto.OrganizationDTO
 import com.revethq.core.dto.UpdateOrganizationRequest
+import com.revethq.core.permission.Actions
 import com.revethq.core.service.OrganizationService
+import com.revethq.iam.permission.web.filter.RequiresPermission
+import io.quarkus.arc.properties.UnlessBuildProperty
 import jakarta.inject.Inject
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.DELETE
@@ -26,6 +29,7 @@ import org.eclipse.microprofile.openapi.annotations.responses.APIResponses
 import org.eclipse.microprofile.openapi.annotations.tags.Tag
 import java.util.UUID
 
+@UnlessBuildProperty(name = "revet.core.resources.disabled", stringValue = "true", enableIfMissing = true)
 @Path("/api/v1/organizations")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
@@ -36,6 +40,7 @@ class OrganizationResource
         private val organizationService: OrganizationService,
     ) {
         @GET
+        @RequiresPermission(action = Actions.Organization.LIST, resource = "urn:revet:core:{tenantId}:organization/*")
         @Operation(summary = "List all organizations", description = "Retrieve a list of all active organizations")
         @APIResponses(
             APIResponse(
@@ -61,6 +66,7 @@ class OrganizationResource
 
         @GET
         @Path("/{uuid}")
+        @RequiresPermission(action = Actions.Organization.GET, resource = "urn:revet:core:{tenantId}:organization/{uuid}")
         @Operation(summary = "Get organization by UUID", description = "Retrieve a single organization by its UUID")
         @APIResponses(
             APIResponse(
@@ -94,6 +100,7 @@ class OrganizationResource
         }
 
         @POST
+        @RequiresPermission(action = Actions.Organization.CREATE, resource = "urn:revet:core:{tenantId}:organization/*")
         @Operation(summary = "Create organization", description = "Create a new organization")
         @APIResponses(
             APIResponse(
@@ -135,6 +142,7 @@ class OrganizationResource
 
         @PUT
         @Path("/{uuid}")
+        @RequiresPermission(action = Actions.Organization.UPDATE, resource = "urn:revet:core:{tenantId}:organization/{uuid}")
         @Operation(summary = "Update organization", description = "Update an existing organization")
         @APIResponses(
             APIResponse(
@@ -187,6 +195,7 @@ class OrganizationResource
 
         @DELETE
         @Path("/{uuid}")
+        @RequiresPermission(action = Actions.Organization.DELETE, resource = "urn:revet:core:{tenantId}:organization/{uuid}")
         @Operation(summary = "Delete organization", description = "Soft delete an organization")
         @APIResponses(
             APIResponse(responseCode = "204", description = "Organization deleted"),

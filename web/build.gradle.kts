@@ -10,6 +10,7 @@ dependencies {
     implementation(libs.quarkus.rest)
     implementation(libs.quarkus.rest.jackson)
     implementation(libs.quarkus.smallrye.openapi)
+    implementation(libs.revet.permission.web)
 }
 
 configure<AllOpenExtension> {

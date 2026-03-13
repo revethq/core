@@ -3,6 +3,7 @@ quarkus = "3.31.1"
 kotlin = "2.3.10"
 ktlint = "14.0.1"
 jreleaser = "1.22.0"
+revet-iam = "0.1.18"
 
 [libraries]
 quarkus-bom = { module = "io.quarkus.platform:quarkus-bom", version.ref = "quarkus" }
@@ -13,6 +14,8 @@ quarkus-hibernate-orm-panache-kotlin = { module = "io.quarkus:quarkus-hibernate-
 quarkus-jdbc-postgresql = { module = "io.quarkus:quarkus-jdbc-postgresql" }
 quarkus-smallrye-openapi = { module = "io.quarkus:quarkus-smallrye-openapi" }
 jakarta-validation-api = { module = "jakarta.validation:jakarta.validation-api", version = "3.1.0" }
+revet-permission = { module = "com.revethq.iam:revet-permission", version.ref = "revet-iam" }
+revet-permission-web = { module = "com.revethq.iam:revet-permission-web", version.ref = "revet-iam" }
 
 [plugins]
 quarkus = { id = "io.quarkus", version.ref = "quarkus" }

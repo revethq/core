@@ -1,11 +1,13 @@
 package com.revethq.core.api.exception
 
+import io.quarkus.arc.properties.UnlessBuildProperty
 import jakarta.ws.rs.WebApplicationException
 import jakarta.ws.rs.core.Response
 import jakarta.ws.rs.ext.ExceptionMapper
 import jakarta.ws.rs.ext.Provider
 import org.jboss.logging.Logger
 
+@UnlessBuildProperty(name = "revet.core.resources.disabled", stringValue = "true", enableIfMissing = true)
 @Provider
 class GlobalExceptionMapper : ExceptionMapper<Exception> {
     private val logger = Logger.getLogger(GlobalExceptionMapper::class.java)

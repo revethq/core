@@ -10,8 +10,8 @@ plugins {
 }
 
 allprojects {
-    group = "com.revethq"
-    version = "0.2.1"
+    group = "com.revethq.core"
+    version = "0.2.5"
 
     repositories {
         mavenCentral()

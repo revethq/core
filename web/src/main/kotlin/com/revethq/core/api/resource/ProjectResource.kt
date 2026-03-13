@@ -6,7 +6,10 @@ import com.revethq.core.dto.AddTagRequest
 import com.revethq.core.dto.CreateProjectRequest
 import com.revethq.core.dto.ProjectDTO
 import com.revethq.core.dto.UpdateProjectRequest
+import com.revethq.core.permission.Actions
 import com.revethq.core.service.ProjectService
+import com.revethq.iam.permission.web.filter.RequiresPermission
+import io.quarkus.arc.properties.UnlessBuildProperty
 import jakarta.inject.Inject
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.DELETE
@@ -28,6 +31,7 @@ import org.eclipse.microprofile.openapi.annotations.responses.APIResponses
 import org.eclipse.microprofile.openapi.annotations.tags.Tag
 import java.util.UUID
 
+@UnlessBuildProperty(name = "revet.core.resources.disabled", stringValue = "true", enableIfMissing = true)
 @Path("/api/v1/projects")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
@@ -38,6 +42,7 @@ class ProjectResource
         private val projectService: ProjectService,
     ) {
         @GET
+        @RequiresPermission(action = Actions.Project.LIST, resource = "urn:revet:core:{tenantId}:project/*")
         @Operation(summary = "List all projects", description = "Retrieve a list of all active projects")
         @APIResponses(
             APIResponse(
@@ -71,6 +76,7 @@ class ProjectResource
 
         @GET
         @Path("/{uuid}")
+        @RequiresPermission(action = Actions.Project.GET, resource = "urn:revet:core:{tenantId}:project/{uuid}")
         @Operation(summary = "Get project by UUID", description = "Retrieve a single project by its UUID")
         @APIResponses(
             APIResponse(
@@ -102,6 +108,7 @@ class ProjectResource
         }
 
         @POST
+        @RequiresPermission(action = Actions.Project.CREATE, resource = "urn:revet:core:{tenantId}:project/*")
         @Operation(summary = "Create project", description = "Create a new project")
         @APIResponses(
             APIResponse(
@@ -141,6 +148,7 @@ class ProjectResource
 
         @PUT
         @Path("/{uuid}")
+        @RequiresPermission(action = Actions.Project.UPDATE, resource = "urn:revet:core:{tenantId}:project/{uuid}")
         @Operation(summary = "Update project", description = "Update an existing project")
         @APIResponses(
             APIResponse(
@@ -190,6 +198,7 @@ class ProjectResource
 
         @POST
         @Path("/{uuid}/clients")
+        @RequiresPermission(action = Actions.Project.UPDATE, resource = "urn:revet:core:{tenantId}:project/{uuid}")
         @Operation(summary = "Add client to project", description = "Add a client user to the project")
         @APIResponses(
             APIResponse(
@@ -225,6 +234,7 @@ class ProjectResource
 
         @DELETE
         @Path("/{uuid}/clients/{clientId}")
+        @RequiresPermission(action = Actions.Project.UPDATE, resource = "urn:revet:core:{tenantId}:project/{uuid}")
         @Operation(summary = "Remove client from project", description = "Remove a client user from the project")
         @APIResponses(
             APIResponse(
@@ -262,6 +272,7 @@ class ProjectResource
 
         @POST
         @Path("/{uuid}/tags")
+        @RequiresPermission(action = Actions.Project.UPDATE, resource = "urn:revet:core:{tenantId}:project/{uuid}")
         @Operation(summary = "Add tag to project", description = "Add a tag to the project")
         @APIResponses(
             APIResponse(
@@ -304,6 +315,7 @@ class ProjectResource
 
         @DELETE
         @Path("/{uuid}/tags/{tag}")
+        @RequiresPermission(action = Actions.Project.UPDATE, resource = "urn:revet:core:{tenantId}:project/{uuid}")
         @Operation(summary = "Remove tag from project", description = "Remove a tag from the project")
         @APIResponses(
             APIResponse(
@@ -341,6 +353,7 @@ class ProjectResource
 
         @DELETE
         @Path("/{uuid}")
+        @RequiresPermission(action = Actions.Project.DELETE, resource = "urn:revet:core:{tenantId}:project/{uuid}")
         @Operation(summary = "Delete project", description = "Soft delete a project")
         @APIResponses(
             APIResponse(responseCode = "204", description = "Project deleted"),
