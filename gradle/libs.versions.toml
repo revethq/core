@@ -3,7 +3,7 @@ quarkus = "4.0.2.1"
 kotlin = "2.5.0"
 ktlint = "14.0.1"
 jreleaser = "1.22.0"
-revet-iam = "0.1.18"
+revet-iam = "0.2.0"
 
 [libraries]
 quarkus-bom = { module = "io.quarkus.platform:quarkus-bom", version.ref = "quarkus" }
