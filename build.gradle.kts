@@ -11,7 +11,7 @@ plugins {
 
 allprojects {
     group = "com.revethq.core"
-    version = "0.2.5"
+    version = "0.3.0"
 
     repositories {
         mavenCentral()
@@ -26,7 +26,7 @@ subprojects {
 
     configure<JavaPluginExtension> {
         toolchain {
-            languageVersion.set(JavaLanguageVersion.of(25))
+            languageVersion.set(JavaLanguageVersion.of(27))
         }
         withJavadocJar()
         withSourcesJar()
